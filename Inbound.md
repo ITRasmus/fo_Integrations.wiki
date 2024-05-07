@@ -19,10 +19,10 @@ IntegrationEndpoint_INT -->> Rest_Integration  : Return result
 ```
 
 ```mermaid
+---
+title : Generic Endpoint Classes
+---
 classDiagram
----
-Title : Generic Endpoint Classes
----
 class IntegrationEndpoint_INT { 
    +IntegrationReturnable_INT GenericEndpoint()
    +IntegrationReturnable_INT GetResult()
