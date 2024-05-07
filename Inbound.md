@@ -1,3 +1,40 @@
+# Generic Endpoint
+
+This is the implementation for the Generic Endpoint. 
+The logging is omitted from the sequence diagram, but all normal logging is done inside IntegrationHandler_INT.
+Early exceptions handling is done directly in the Generic Endpoint
+
+```mermaid
+sequenceDiagram
+Rest_Integration ->>IntegrationEndpoint_INT: GenericEndpoint(_integrationName,_company,_payload)
+IntegrationEndpoint_INT ->>IntegrationSetup_Int: find(_integrationName)
+IntegrationSetup_Int -->> IntegrationEndpoint_INT : Return The integration Setup
+IntegrationEndpoint_INT ->>IntegrationSetup_Int: createIntegration(_company,_payload)
+IntegrationSetup_Int -->> IntegrationEndpoint_INT : Return the integration instance
+IntegrationEndpoint_INT ->>IntegrationHandler_INT:HandleEvent(integration)
+IntegrationHandler_INT ->> IntegrationHandler_INT: HandleEventInternal
+IntegrationHandler_INT -->> IntegrationEndpoint_INT : Return the result
+IntegrationEndpoint_INT -->> Rest_Integration  : Return result
+
+```
+
+```mermaid
+classDiagram
+---
+Title : Generic Endpoint Classes
+---
+class IntegrationEndpoint_INT { 
+   +IntegrationReturnable_INT GenericEndpoint()
+   +IntegrationReturnable_INT GetResult()
+}
+class IntegrationReturnable_INT {
+   +str parmException()
+   +str parmStacktrace()
+   +str parmIndentifier()
+}
+
+
+``` 
 
 # Inbound integration support
 
